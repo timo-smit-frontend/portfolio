@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "timosmit",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-08-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  // The prerendered pages in dist/. Every request reaches the Worker first, so redirects,
+  // the Dutch first-visit redirect and the security headers apply to all of them.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Custom domains: Cloudflare serves them with the zone's own TLS settings (minimum TLS 1.3),
+  // which a Pages custom domain does not get.
+  "routes": [
+    { "pattern": "www.timosmit.dev", "custom_domain": true },
+    { "pattern": "timosmit.dev", "custom_domain": true }
+  ]
+}
