@@ -251,7 +251,16 @@ export function ContactForm() {
             {t.contact.success}
           </p>
         )}
-        {status === 'error' && <p className="content-s font-semibold text-px-red">{t.contact.error}</p>}
+        {status === 'error' && (
+          <div className="content-s flex flex-col gap-2">
+            <p className="font-semibold text-px-red">{t.contact.error}</p>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer noopener" className={contactLinkClass}>
+              <LinkedInIcon />
+              <span className="link-underline">{t.contact.errorLinkedIn}</span>
+              <span className="sr-only">{t.footer.linkedInNewTab}</span>
+            </a>
+          </div>
+        )}
       </div>
     </form>
   )
